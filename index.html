@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أبـهَـة الـعـقـاريـة | Luxury Real Estate</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & VARIABLES (Dark Luxury Theme)
+           ========================================================================== */
+        :root {
+            --primary: #d4af37;        /* Metallic Gold */
+            --primary-glow: rgba(212, 175, 55, 0.4);
+            --secondary: #aa7c11;      /* Dark Gold */
+            --bg-dark: #07090e;        /* Deep Premium Black/Blue */
+            --bg-surface: #0f131a;     /* Cards Background */
+            --bg-surface-half: rgba(15, 19, 26, 0.5);
+            --glass-bg: rgba(15, 19, 26, 0.65);
+            --glass-border: rgba(212, 175, 55, 0.15);
+            --text-main: #f3f4f6;      /* Pure Off-white */
+            --text-muted: #9ca3af;     /* Luxury Gray */
+            --selection: rgba(212, 175, 55, 0.3);
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --font-ar: 'Cairo', sans-serif;
+            --font-en: 'Montserrat', sans-serif;
+        }
+
+        /* ==========================================================================
+           2. RESET & BASE STYLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-ar);
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        ::selection {
+            background: var(--selection);
+            color: var(--primary);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--bg-dark), var(--primary), var(--bg-dark));
+            border-radius: 10px;
+        }
+
+        /* ==========================================================================
+           3. ADVANCED FX (Custom Cursor, Loader, Glow, Progress)
+           ========================================================================== */
+        /* Loader */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-dark);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #loader .logo-spinner {
+            font-family: var(--font-en);
+            font-size: 3rem;
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            position: relative;
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+        #loader .bar {
+            width: 200px; height: 2px;
+            background: rgba(255,255,255,0.1);
+            position: relative; overflow: hidden;
+            border-radius: 2px;
+        }
+        #loader .progress {
+            width: 0%; height: 100%;
+            background: var(--primary);
+            position: absolute; top:0; right:0;
+            animation: loadProgress 2.5s cubic-bezier(0.1, 0.8, 0.1, 1) forwards;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.6; transform: scale(0.98); filter: drop-shadow(0 0 5px rgba(212,175,55,0.2)); }
+            50% { opacity: 1; transform: scale(1.02); filter: drop-shadow(0 0 25px var(--primary-glow)); }
+        }
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 8px; height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 999999;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        .custom-cursor-glow {
+            width: 40px; height: 40px;
+            border: 1px solid var(--primary);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 999998;
+            transition: transform 0.08s ease-out, width 0.3s, height 0.3s, background-color 0.3s;
+            background: rgba(212, 175, 55, 0.02);
+        }
+
+        /* Mouse Glow Background Effect */
+        .mouse-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(circle 600px at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(212, 175, 55, 0.04), transparent 80%);
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed; top: 0; right: 0; width: 0%; height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            z-index: 10000;
+        }
+
+        /* Ripple Effect Container */
+        .ripple {
+            position: absolute; background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%; transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple-animation {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* Scroll Animation Base */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           4. REUSABLE LUXURY COMPONENT STYLES
+           ========================================================================== */
+        /* Glassmorphism utility */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+        }
+
+        /* Neumorphism Subtle Highlights */
+        .neu-element {
+            box-shadow: inset 1px 1px 2px rgba(255,255,255,0.05), inset -1px -1px 2px rgba(0,0,0,0.6);
+        }
+
+        /* Buttons */
+        .btn-luxury {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            overflow: hidden;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .btn-primary-luxury {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: var(--bg-dark);
+            border: none;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+        .btn-primary-luxury:hover {
+            box-shadow: 0 8px 30px var(--primary-glow);
+            transform: translateY(-3px);
+        }
+        .btn-outline-luxury {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--primary);
+        }
+        .btn-outline-luxury:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--primary-glow);
+        }
+
+        /* Titles */
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+        .section-header .sub-title {
+            font-family: var(--font-en);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--primary);
+            letter-spacing: 6px;
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .section-header .main-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(120deg, #ffffff 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ==========================================================================
+           5. HEADER & NAVIGATION
+           ========================================================================== */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 9999;
+            transition: var(--transition-smooth);
+            padding: 25px 0;
+        }
+        header.scrolled {
+            padding: 15px 0;
+            background: rgba(7, 9, 14, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212,175,55,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .nav-container {
+            width: 90%; max-width: 1400px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            font-family: var(--font-en);
+            font-size: 1.8rem; font-weight: 900;
+            color: #fff; text-decoration: none;
+            letter-spacing: 2px; display: flex; align-items: center; gap: 10px;
+        }
+        .logo span { color: var(--primary); }
+        
+        .nav-menu {
+            display: flex; gap: 35px; list-style: none; align-items: center;
+        }
+        .nav-link {
+            color: var(--text-muted); text-decoration: none;
+            font-size: 0.95rem; font-weight: 600; transition: var(--transition-smooth);
+            position: relative; padding: 5px 0;
+        }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: 0; right: 0; width: 0; height: 2px;
+            background: var(--primary); transition: var(--transition-smooth);
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Hamburger Button */
+        .mobile-toggle {
+            display: none; cursor: pointer; flex-direction: column; gap: 6px;
+        }
+        .mobile-toggle span {
+            display: block; width: 28px; height: 2px; background: #fff;
+            transition: var(--transition-smooth);
+        }
+        .mobile-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(6px, 5px); }
+        .mobile-toggle.open span:nth-child(2) { opacity: 0; }
+        .mobile-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(6px, -5px); }
+
+        /* ==========================================================================
+           6. HERO SECTION & ADVANCED SEARCH BAR
+           ========================================================================== */
+        .hero {
+            height: 100vh; width: 100%;
+            position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 0 20px;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center;
+            transform: scale(1.1); transition: transform 0.1s linear;
+            z-index: -2;
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(7,9,14,0.4) 0%, rgba(7,9,14,0.95) 100%);
+            z-index: -1;
+        }
+        .hero-content {
+            max-width: 1000px; margin-top: 50px; z-index: 2;
+        }
+        .hero-content h1 {
+            font-size: 4.5rem; font-weight: 900; line-height: 1.2; margin-bottom: 25px;
+            background: linear-gradient(135deg, #ffffff 40%, var(--primary) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero-content p {
+            font-size: 1.3rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 40px auto;
+            font-weight: 300; line-height: 1.8; height: 50px;
+        }
+        .hero-btns {
+            display: flex; gap: 20px; justify-content: center; margin-bottom: 60px;
+        }
+
+        /* Search Dashboard Panel */
+        .search-panel {
+            width: 100%; max-width: 1100px; margin: 0 auto;
+            padding: 30px; border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+        .search-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 20px; align-items: center;
+        }
+        .search-group {
+            display: flex; flex-direction: column; align-items: flex-start;
+            border-left: 1px solid rgba(212,175,55,0.15); padding-left: 20px;
+        }
+        .search-group:last-of-type { border-left: none; }
+        .search-group label {
+            font-size: 0.8rem; color: var(--primary); text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 8px; font-weight: 700;
+        }
+        .search-group select, .search-group input {
+            width: 100%; background: transparent; border: none; color: #fff;
+            font-size: 1.05rem; font-family: var(--font-ar); font-weight: 600; cursor: pointer;
+        }
+        .search-group select option { background: var(--bg-surface); color: #fff; }
+
+        /* ==========================================================================
+           7. COUNTER & STATS SECTION
+           ========================================================================== */
+        .stats {
+            padding: 80px 0; background: rgba(15, 19, 26, 0.4);
+            position: relative; z-index: 5; margin-top: -50px;
+        }
+        .stats-container {
+            width: 90%; max-width: 1400px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+        }
+        .stat-card {
+            text-align: center; padding: 20px; position: relative;
+        }
+        .stat-card:not(:last-child)::after {
+            content: ''; position: absolute; top: 20%; left: 0; width: 1px; height: 60%;
+            background: linear-gradient(180deg, transparent, var(--primary), transparent);
+        }
+        .stat-number {
+            font-family: var(--font-en); font-size: 3.5rem; font-weight: 800;
+            color: var(--primary); margin-bottom: 10px; display: block;
+        }
+        .stat-label {
+            font-size: 1.1rem; color: var(--text-muted); font-weight: 600;
+        }
+
+        /* ==========================================================================
+           8. FEATURED SLIDER SECTION
+           ========================================================================== */
+        .slider-section { padding: 120px 0; width: 100%; overflow: hidden; position: relative;}
+        .slider-wrapper {
+            width: 90%; max-width: 1400px; margin: 0 auto; position: relative;
+        }
+        .slider-container {
+            display: flex; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); width: 100%;
+        }
+        .slider-slide {
+            min-width: 100%; padding: 15px; display: grid; grid-template-columns: 1.2fr 1fr;
+            gap: 50px; align-items: center;
+        }
+        .slider-img-container {
+            border-radius: 25px; overflow: hidden; height: 500px; position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+        .slider-img-container img {
+            width: 100%; height: 100%; object-fit: cover; transition: var(--transition-smooth);
+        }
+        .slider-slide:hover .slider-img-container img { transform: scale(1.05); }
+        .slider-info h3 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 800; color: #fff;}
+        .slider-info p { color: var(--text-muted); line-height: 1.8; margin-bottom: 30px; font-size: 1.1rem;}
+        
+        .slider-meta { display: flex; gap: 30px; margin-bottom: 40px; }
+        .slider-meta-item { display: flex; align-items: center; gap: 10px; color: var(--primary); font-size: 1.1rem;}
+        .slider-meta-item span { color: #fff; font-family: var(--font-en); font-weight: 600;}
+
+        .slider-nav {
+            position: absolute; bottom: -60px; right: 50%; transform: translateX(50%);
+            display: flex; gap: 20px; z-index: 10;
+        }
+        .slider-arrow {
+            width: 55px; height: 55px; border-radius: 50%; border: 1px solid var(--primary);
+            background: transparent; color: var(--primary); display: flex; align-items: center;
+            justify-content: center; cursor: pointer; transition: var(--transition-smooth); font-size: 1.2rem;
+        }
+        .slider-arrow:hover { background: var(--primary); color: var(--bg-dark); box-shadow: 0 0 15px var(--primary-glow); }
+
+        /* ==========================================================================
+           9. MAIN PROPERTIES GRID (20 Luxury Cards)
+           ========================================================================== */
+        .properties-section { padding: 120px 0; background: #0b0e14; }
+        .properties-wrapper { width: 90%; max-width: 1400px; margin: 0 auto; }
+        .properties-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 35px; min-height: 400px;
+        }
+        
+        /* Premium Card Design */
+        .property-card {
+            background: var(--bg-surface); border-radius: 25px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.03); transition: var(--transition-smooth);
+            position: relative; display: flex; flex-direction: column;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        .property-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(212,175,55,0.3);
+            box-shadow: 0 25px 50px rgba(212,175,55,0.08);
+        }
+        .card-img-box {
+            position: relative; height: 240px; overflow: hidden;
+        }
+        .card-img-box img {
+            width: 100%; height: 100%; object-fit: cover; transition: all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .property-card:hover .card-img-box img { transform: scale(1.1) rotate(1deg); }
+        
+        .card-tag {
+            position: absolute; top: 20px; right: 20px; padding: 6px 16px;
+            border-radius: 50px; background: rgba(7,9,14,0.75); backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px); color: var(--primary); font-size: 0.8rem; font-weight: 700;
+            border: 1px solid var(--primary); z-index: 2;
+        }
+        .card-fav-btn {
+            position: absolute; top: 20px; left: 20px; width: 40px; height: 40px;
+            border-radius: 50%; background: rgba(7,9,14,0.75); backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.1);
+            color: #fff; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: var(--transition-smooth); z-index: 2;
+        }
+        .card-fav-btn:hover { color: #ff4b5c; background: #fff; border-color: #fff; }
+        .card-fav-btn.active { color: #ff4b5c; }
+
+        .card-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-price {
+            font-family: var(--font-en); font-size: 1.5rem; font-weight: 800; color: var(--primary);
+            margin-bottom: 10px; display: block;
+        }
+        .card-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; color: #fff; line-height: 1.4;}
+        .card-location { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; display: flex; align-items: center; gap: 6px;}
+        
+        .card-amenities {
+            display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 15px; margin-top: auto; margin-bottom: 20px;
+        }
+        .amenity-item { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.85rem;}
+        .amenity-item i { color: var(--primary); font-size: 1rem;}
+        .amenity-item span { font-family: var(--font-en); font-weight: 600; color: #fff;}
+
+        /* No Results Design */
+        .no-results {
+            grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-muted); font-size: 1.2rem;
+        }
+
+        /* ==========================================================================
+           10. SERVICES SECTION (Premium Icons)
+           ========================================================================== */
+        .services-section { padding: 120px 0; }
+        .services-grid {
+            width: 90%; max-width: 1400px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+        }
+        .service-card {
+            padding: 50px 40px; text-align: center; transition: var(--transition-smooth);
+            position: relative; overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(212,175,55,0.03));
+            opacity: 0; transition: var(--transition-smooth);
+        }
+        .service-card:hover::before { opacity: 1; }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        
+        .service-icon-box {
+            width: 90px; height: 90px; margin: 0 auto 30px auto; border-radius: 50%;
+            background: rgba(212,175,55,0.05); display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(212,175,55,0.1); color: var(--primary); font-size: 2.2rem;
+            transition: var(--transition-smooth); position: relative; z-index: 2;
+        }
+        .service-card:hover .service-icon-box {
+            background: var(--primary); color: var(--bg-dark); box-shadow: 0 0 25px var(--primary-glow);
+            transform: rotateY(360deg);
+        }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 15px; font-weight: 700; color: #fff; position: relative; z-index: 2;}
+        .service-card p { color: var(--text-muted); line-height: 1.8; font-size: 0.95rem; position: relative; z-index: 2;}
+
+        /* ==========================================================================
+           11. WHY US SECTION (Neumorphism / Glassmorphism Blend)
+           ========================================================================== */
+        .why-us { padding: 120px 0; background: #0b0e14; }
+        .why-container {
+            width: 90%; max-width: 1400px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+        }
+        .why-content h2 { font-size: 2.8rem; font-weight: 900; margin-bottom: 25px; line-height: 1.3;}
+        .why-content p { color: var(--text-muted); line-height: 1.8; margin-bottom: 40px;}
+        
+        .why-features { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .why-feat-box {
+            padding: 25px; border-radius: 20px; background: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.02); transition: var(--transition-smooth);
+        }
+        .why-feat-box:hover { border-color: var(--primary); transform: scale(1.03); }
+        .why-feat-box i { font-size: 1.5rem; color: var(--primary); margin-bottom: 15px; display: block;}
+        .why-feat-box h4 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; color: #fff;}
+        .why-feat-box p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0; line-height: 1.6;}
+        
+        .why-image-panel { position: relative; height: 550px; }
+        .why-img-big {
+            width: 85%; height: 85%; border-radius: 30px; overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        .why-img-big img { width: 100%; height: 100%; object-fit: cover; }
+        .why-img-small {
+            position: absolute; bottom: 0; left: 0; width: 50%; height: 50%;
+            border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 5px solid #0b0e14;
+        }
+        .why-img-small img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ==========================================================================
+           12. TESTIMONIALS SLIDER SECTION
+           ========================================================================== */
+        .testimonials { padding: 120px 0; position: relative; overflow: hidden; }
+        .testi-wrapper { width: 80%; max-width: 900px; margin: 0 auto; text-align: center; position: relative;}
+        .testi-container { display: flex; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); width: 100%; }
+        .testi-slide { min-width: 100%; padding: 20px; }
+        .testi-quote { font-size: 1.6rem; font-style: italic; font-weight: 300; line-height: 1.8; margin-bottom: 35px; color: #e5e7eb;}
+        .testi-avatar {
+            width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 15px auto; overflow: hidden;
+            border: 2px solid var(--primary); box-shadow: 0 0 15px var(--primary-glow);
+        }
+        .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .testi-name { font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 5px;}
+        .testi-role { font-size: 0.85rem; color: var(--primary); font-family: var(--font-en); font-weight: 600; letter-spacing: 1px;}
+        
+        .testi-indicators { display: flex; justify-content: center; gap: 10px; margin-top: 40px;}
+        .testi-dot {
+            width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.1);
+            cursor: pointer; transition: var(--transition-smooth);
+        }
+        .testi-dot.active { background: var(--primary); width: 30px; border-radius: 10px; }
+
+        /* ==========================================================================
+           13. LUXURY GALLERY WITH LIGHTBOX
+           ========================================================================== */
+        .gallery-section { padding: 120px 0; background: #0b0e14;}
+        .gallery-grid {
+            width: 90%; max-width: 1400px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+        }
+        .gallery-item {
+            position: relative; height: 280px; border-radius: 20px; overflow: hidden;
+            cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .gallery-item:nth-child(5n+1) { grid-column: span 2; }
+        .gallery-item:nth-child(5n+4) { grid-column: span 2; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition-smooth); }
+        .gallery-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(7, 9, 14, 0.75); display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: var(--transition-smooth); backdrop-filter: blur(5px);
+        }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay i { color: var(--primary); font-size: 2rem; transform: scale(0.5); transition: var(--transition-smooth); }
+        .gallery-item:hover .gallery-overlay i { transform: scale(1); }
+
+        /* Lightbox UI */
+        .lightbox {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(7,9,14,0.95);
+            z-index: 100000; display: none; align-items: center; justify-content: center; opacity: 0;
+            transition: opacity 0.5s ease; backdrop-filter: blur(10px);
+        }
+        .lightbox.active { display: flex; opacity: 1; }
+        .lightbox-content { max-width: 85%; max-height: 85%; border-radius: 15px; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.7); border: 1px solid rgba(212,175,55,0.2);}
+        .lightbox-content img { width: 100%; height: auto; max-height: 80vh; object-fit: contain; display: block;}
+        .lightbox-close { position: absolute; top: 30px; right: 30px; color: #fff; font-size: 2.5rem; cursor: pointer; transition: var(--transition-smooth);}
+        .lightbox-close:hover { color: var(--primary); transform: rotate(90deg); }
+
+        /* ==========================================================================
+           14. FAQ ACCORDION SECTION
+           ========================================================================== */
+        .faq-section { padding: 120px 0; }
+        .faq-wrapper { width: 90%; max-width: 850px; margin: 0 auto; }
+        .faq-item {
+            margin-bottom: 20px; border-radius: 15px; overflow: hidden; transition: var(--transition-smooth);
+        }
+        .faq-trigger {
+            padding: 24px 30px; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; font-size: 1.15rem; font-weight: 700; color: #fff;
+        }
+        .faq-icon {
+            width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(212,175,55,0.3);
+            display: flex; align-items: center; justify-content: center; color: var(--primary);
+            font-size: 0.8rem; transition: var(--transition-smooth);
+        }
+        .faq-content {
+            max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            background: rgba(15, 19, 26, 0.3);
+        }
+        .faq-content-inner { padding: 30px; color: var(--text-muted); line-height: 1.8; font-size: 1rem; border-top: 1px solid rgba(255,255,255,0.02);}
+        
+        .faq-item.active { border-color: var(--primary); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .faq-item.active .faq-icon { transform: rotate(180deg); background: var(--primary); color: var(--bg-dark); }
+
+        /* ==========================================================================
+           15. CONTACT FORM SECTION (Premium Validation)
+           ========================================================================== */
+        .contact-section { padding: 120px 0; background: #0b0e14; position: relative;}
+        .contact-grid {
+            width: 90%; max-width: 1400px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px;
+        }
+        .contact-info-panel { display: flex; flex-direction: column; justify-content: center; }
+        .contact-info-panel h2 { font-size: 2.8rem; font-weight: 900; margin-bottom: 25px; }
+        .contact-info-panel p { color: var(--text-muted); line-height: 1.8; margin-bottom: 40px; }
+        
+        .contact-details { display: flex; flex-direction: column; gap: 30px; }
+        .contact-detail-item { display: flex; align-items: center; gap: 20px; }
+        .contact-detail-icon {
+            width: 55px; height: 55px; border-radius: 15px; background: rgba(212,175,55,0.05);
+            border: 1px solid rgba(212,175,55,0.1); color: var(--primary); display: flex;
+            align-items: center; justify-content: center; font-size: 1.3rem;
+        }
+        .contact-detail-text h5 { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 5px; font-weight: 600;}
+        .contact-detail-text p { font-size: 1.1rem; color: #fff; margin-bottom: 0; font-weight: 700;}
+
+        .contact-form-panel { padding: 50px; border-radius: 25px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 25px;}
+        .form-group { display: flex; flex-direction: column; margin-bottom: 25px; position: relative;}
+        .form-group:last-of-type { margin-bottom: 35px; }
+        .form-group label { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; font-weight: 600; transition: var(--transition-smooth);}
+        
+        .form-control {
+            background: rgba(7,9,14,0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
+            padding: 16px 20px; color: #fff; font-family: var(--font-ar); font-size: 1rem; transition: var(--transition-smooth);
+        }
+        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 15px rgba(212,175,55,0.15); background: var(--bg-dark);}
+        textarea.form-control { resize: none; height: 140px; }
+        
+        .form-group.error .form-control { border-color: #ff4b5c; box-shadow: 0 0 10px rgba(255, 75, 92, 0.2); }
+        .form-error-msg { position: absolute; bottom: -20px; right: 5px; color: #ff4b5c; font-size: 0.75rem; font-weight: 600; display: none;}
+        .form-group.error .form-error-msg { display: block; }
+
+        /* ==========================================================================
+           16. PREMIUM FOOTER
+           ========================================================================== */
+        footer { background: #06080c; border-top: 1px solid rgba(255,255,255,0.03); padding: 90px 0 40px 0; position: relative; z-index: 5;}
+        .footer-grid {
+            width: 90%; max-width: 1400px; margin: 0 auto 60px auto;
+            display: grid; grid-template-columns: 1.51fr 1fr 1fr 1.5fr; gap: 50px;
+        }
+        .footer-brand p { color: var(--text-muted); line-height: 1.8; margin-top: 20px; margin-bottom: 30px; font-size: 0.95rem;}
+        .footer-socials { display: flex; gap: 15px; }
+        .social-link {
+            width: 45px; height: 45px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.08);
+            display: flex; align-items: center; justify-content: center; color: var(--text-muted);
+            text-decoration: none; transition: var(--transition-smooth); font-size: 1.05rem;
+        }
+        .social-link:hover { color: var(--bg-dark); background: var(--primary); border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); transform: translateY(-3px);}
+        
+        .footer-col h4 { font-size: 1.2rem; font-weight: 700; margin-bottom: 25px; color: #fff; position: relative;}
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 15px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; transition: var(--transition-smooth); font-size: 0.95rem;}
+        .footer-links a:hover { color: var(--primary); padding-right: 5px;}
+        
+        .newsletter-box p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.7;}
+        .newsletter-form { display: flex; gap: 10px; position: relative;}
+        .newsletter-form input {
+            flex-grow: 1; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+            padding: 14px 20px; border-radius: 50px; color: #fff; font-family: var(--font-ar); font-size: 0.95rem;
+        }
+        .newsletter-form .btn-submit {
+            position: absolute; left: 5px; top: 5px; bottom: 5px; width: 45px; height: 45px;
+            border-radius: 50%; background: var(--primary); border: none; color: var(--bg-dark);
+            cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition-smooth);
+        }
+        .newsletter-form .btn-submit:hover { transform: scale(1.05); box-shadow: 0 0 10px var(--primary-glow); }
+
+        .footer-bottom {
+            width: 90%; max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px; display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.85rem; color: var(--text-muted);
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed; bottom: 40px; left: 40px; width: 50px; height: 50px; border-radius: 50%;
+            background: var(--primary); color: var(--bg-dark); display: flex; align-items: center;
+            justify-content: center; cursor: pointer; opacity: 0; visibility: hidden;
+            transition: var(--transition-smooth); z-index: 999; box-shadow: 0 10px 25px var(--primary-glow);
+        }
+        .back-to-top.active { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-5px); background: #fff; }
+
+        /* ==========================================================================
+           17. FULL RESPONSIVE MEDIA QUERIES
+           ========================================================================== */
+        @media (max-width: 1200px) {
+            .hero-content h1 { font-size: 3.5rem; }
+            .search-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            .search-grid button { grid-column: span 2; }
+            .why-container { grid-template-columns: 1fr; gap: 40px; }
+            .why-image-panel { height: 450px; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: fixed; top: 0; left: -100%; width: 300px; height: 100vh;
+                background: var(--bg-surface); flex-direction: column; justify-content: center;
+                gap: 40px; z-index: 999; transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+                box-shadow: 5px 0 30px rgba(0,0,0,0.7); border-right: 1px solid rgba(212,175,55,0.1);
+            }
+            .nav-menu.open { left: 0; }
+            .mobile-toggle { display: flex; }
+            .slider-slide { grid-template-columns: 1fr; gap: 30px; }
+            .slider-img-container { height: 350px; }
+            .stats-container { grid-template-columns: repeat(2, 1fr); }
+            .services-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item:nth-child(5n+1), .gallery-item:nth-child(5n+4) { grid-column: auto; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            html { font-size: 14px; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .search-grid { grid-template-columns: 1fr; }
+            .search-grid button { grid-column: auto; }
+            .stats-container { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+            .contact-form-panel { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="logo-spinner">تصميم م/ محمود سعداوي</div>
+        <div class="bar"><div class="progress"></div></div>
+    </div>
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-glow" id="cursorGlow"></div>
+    <div class="mouse-glow" id="mouseGlow"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="back-to-top" id="backToTop"><i class="fa-solid fa-arrow-up"></i></div>
+
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">تصميم م/ محمود سعداوي<span>.</span></a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link active">الرئيسية</a></li>
+                <li><a href="#featured" class="nav-link">المميزة</a></li>
+                <li><a href="#properties" class="nav-link">العقارات</a></li>
+                <li><a href="#services" class="nav-link">خدماتنا</a></li>
+                <li><a href="#why-us" class="nav-link">لماذا نحن</a></li>
+                <li><a href="#gallery" class="nav-link">المعرض</a></li>
+                <li><a href="#faq" class="nav-link">الأسئلة</a></li>
+                <li><a href="#contact" class="nav-link">اتصل بنا</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg" id="heroBg" style="background-image: url('house1.jpg');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="reveal">نـصـنـع أفـقـاً لـلـفـخـامـة</h1>
+            <p id="typingText"></p>
+            <div class="hero-btns reveal">
+                <a href="#properties" class="btn-luxury btn-primary-luxury">استعراض القصور</a>
+                <a href="#contact" class="btn-luxury btn-outline-luxury">استشارة خاصة</a>
+            </div>
+            
+            <div class="search-panel glass-card neu-element reveal">
+                <div class="search-grid">
+                    <div class="search-group">
+                        <label>المدينة / المنطقة</label>
+                        <select id="filterCity">
+                            <option value="all"> محافظات جمهوريه مصر </option>
+                            <option value="dubai">برج العرب</option>
+                            <option value="riyadh">الاسكندريه</option>
+                            <option value="london">القاهره</option>
+                            <option value="miami">مدينه العالمين الجديده</option>
+                        </select>
+                    </div>
+                    <div class="search-group">
+                        <label>نوع العقار</label>
+                        <select id="filterType">
+                            <option value="all">جميع الفئات</option>
+                            <option value="villa">فلات فخامه</option>
+                            <option value="penthouse"> زجاجي</option>
+                            <option value="mansion">فيلا معاصرة</option>
+                        </select>
+                    </div>
+                    <div class="search-group">
+                        <label>النطاق السعري</label>
+                        <select id="filterPrice">
+                            <option value="all">أي سعر</option>
+                            <option value="10">حتى 10 مليون $</option>
+                            <option value="30">10 - 30 مليون $</option>
+                            <option value="max">أكثر من 30 مليون $</option>
+                        </select>
+                    </div>
+                    <div class="search-group">
+                        <label>غرف النوم</label>
+                        <select id="filterRooms">
+                            <option value="all">عدد الغرف</option>
+                            <option value="3">3 غرف فندقية</option>
+                            <option value="5">5 غرف ملكية</option>
+                            <option value="7">7+ أجنحة رئاسية</option>
+                        </select>
+                    </div>
+                    <button class="btn-luxury btn-primary-luxury" id="searchBtn" style="padding: 16px 40px; border-radius: 15px;">
+                        <i class="fa-solid fa-magnifying-glass" style="margin-left: 8px;"></i> ابحث الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-card">
+                <span class="stat-number" data-target="2450">0</span>
+                <span class="stat-label">عقارات تم بيعها</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-target="1820">0</span>
+                <span class="stat-label">عميل VIP غلوبال</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-target="16">0</span>
+                <span class="stat-label">عاصمة عالمية</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-target="25">0</span>
+                <span class="stat-label">سنة من الريادة</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="slider-section" id="featured">
+        <div class="section-header reveal">
+            <span class="sub-title">Featured Portfolios</span>
+            <h2 class="main-title">تحف عقارية حصرية</h2>
+        </div>
+        <div class="slider-wrapper reveal">
+            <div class="slider-container" id="featuredSlider">
+                <div class="slider-slide">
+                    <div class="slider-img-container">
+                        <img src="house1.jpg" alt="Luxury Mansion">
+                    </div>
+                    <div class="slider-info">
+                        <h3> عمر احمد لمنفي - فيلات</h3>
+                        <p>قصر معاصر ممتد على الواجهة البحرية، يتميز بهندسة معمارية مبتكرة تدمج الزجاج الخارجي بالبيئة المحيطة لتوفير إطلالة بانورامية كاملة ممتدة بزاوية 360 درجة.</p>
+                        <div class="slider-meta">
+                            <div class="slider-meta-item"><i class="fa-solid fa-bed"></i> غرف النوم: <span>7</span></div>
+                            <div class="slider-meta-item"><i class="fa-solid fa-bath"></i> الحمامات: <span>9</span></div>
+                            <div class="slider-meta-item"><i class="fa-solid fa-ruler-combined"></i> المساحة: <span>18,500 قدم²</span></div>
+                        </div>
+                        <span class="card-price">$35,000,000</span>
+                    </div>
+                </div>
+                <div class="slider-slide">
+                    <div class="slider-img-container">
+                        <img src="house2.jpg" alt="Luxury Mansion">
+                    </div>
+                    <div class="slider-info">
+                        <h3> الخطير-عالمي</h3>
+                        <p>فيلا علوي فخم يتربع فوق أرقى ناطحات السحاب في برج العرب مجهز بمصعد خاص وتصاميم داخلية من دار أزياء إيطالية عالمية وسقف بارتفاع مزدوج.</p>
+                        <div class="slider-meta">
+                            <div class="slider-meta-item"><i class="fa-solid fa-bed"></i> غرف النوم: <span>3</span></div>
+                            <div class="slider-meta-item"><i class="fa-solid fa-bath"></i> الحمامات: <span>4</span></div>
+                            <div class="slider-meta-item"><i class="fa-solid fa-ruler-combined"></i> المساحة: <span>6,200 قدم²</span></div>
+                        </div>
+                        <span class="card-price">$35,000,000</span>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-nav">
+                <button class="slider-arrow" id="prevSlide"><i class="fa-solid fa-chevron-right"></i></button>
+                <button class="slider-arrow" id="nextSlide"><i class="fa-solid fa-chevron-left"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="properties-section" id="properties">
+        <div class="properties-wrapper">
+            <div class="section-header reveal">
+                <span class="sub-title">Signature Residences</span>
+                <h2 class="main-title">المحفظة العقارية الكاملة</h2>
+            </div>
+            
+            <div class="properties-grid" id="propertiesGrid">
+                </div>
+        </div>
+    </section>
+
+    <section class="services-section" id="services">
+        <div class="section-header reveal">
+            <span class="sub-title">Bespoke Services</span>
+            <h2 class="main-title">منظومة خدماتنا السيادية</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card glass-card reveal">
+                <div class="service-icon-box"><i class="fa-solid fa-handshake"></i></div>
+                <h3>الوساطة الاستراتيجية</h3>
+                <p>نربط نخبة النخبة بفرص عقارية سيادية وغير مدرجة بالأسواق العامة، بخصوصية وسرية مطلقة التزاماً بإرثنا المعرفي.</p>
+            </div>
+            <div class="service-card glass-card reveal">
+                <div class="service-icon-box"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>إدارة المحافظ الاستثمارية</h3>
+                <p>صياغة خطط استثمارية مستدامة تضمن أعلى العوائد الرأسمالية عبر تملك الأصول الفريدة في أكثر العواصم نمواً عالمياً.</p>
+            </div>
+            <div class="service-card glass-card reveal">
+                <div class="service-icon-box"><i class="fa-solid fa-compass"></i></div>
+                <h3>الاستشارات القانونية العالمية</h3>
+                <p>تسهيل كافة المعاملات العابرة للحدود وتأمين متطلبات الحصول على الإقامات الذهبية والجنسيات الاستثمارية بيسر قانوني تام.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us" id="why-us">
+        <div class="why-container">
+            <div class="why-content reveal">
+                <span class="sub-title" style="letter-spacing: 4px; color: var(--primary);">Uncompromising Standards</span>
+                <h2>لماذا يختار أصحاب الثروات السيادية علامة "أبهة"؟</h2>
+                <p>على مدار ربع قرن، لم نكن مجرد شركة عقارية بل مستشاراً موثوقاً للعائلات الملكية وكبار المستثمرين حول العالم. نؤمن بأن العقار الفاخر ليس مساحة للعيش فحسب، بل هو إرث وتعبير فني وثقافي فريد.</p>
+                <div class="why-features">
+                    <div class="why-feat-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h4>سرية لا تشوبها شائبة</h4>
+                        <p>نحمي هويات عملائنا وخصوصية صفقاتهم ببروتوكولات مشددة.</p>
+                    </div>
+                    <div class="why-feat-box">
+                        <i class="fa-solid fa-gem"></i>
+                        <h4>أصول حصرية 100%</h4>
+                        <p>أكثر من نصف محفظتنا العقارية يتوفر بشكل خاص وحصري لدينا.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="why-image-panel reveal">
+                <div class="why-img-big"><img src="house3.jpg" alt="Luxury Architecture"></div>
+                <div class="why-img-small"><img src="house4.jpg" alt="Interior Luxury"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="section-header reveal">
+            <span class="sub-title">Global Voices</span>
+            <h2 class="main-title">قالوا عن تجربتهم معنا</h2>
+        </div>
+        <div class="testi-wrapper reveal">
+            <div class="testi-container" id="testiContainer">
+                <div class="testi-slide">
+                    <p class="testi-quote">"التعامل مع أبهة تجاوز كل توقعاتي. السرية المطلقة والاحترافية الفائقة في تأمين بنتهاوس لندن جعلت الصفقة تنساب بسلاسة مذهلة. إنهم بالفعل الأفضل في قطاع الفخامة."</p>
+                    <div class="testi-avatar"><img src="house5.jpg" alt="Client VIP"></div>
+                    <div class="testi-name">السير ألكسندر روتشيلد</div>
+                    <div class="testi-role">مستثمر ورجل أعمال بريطاني</div>
+                </div>
+                <div class="testi-slide">
+                    <p class="testi-quote">"نجح فريق المستشارين لديهم في توجيه محفظتنا العائلية نحو اقتناص قصرين فريدين في نخلة جميرا قبل طرحهما رسمياً في السوق. قيمة مضافة حقيقية وفهم عميق للثروات."</p>
+                    <div class="testi-avatar"><img src="house6.jpg" alt="Client VIP"></div>
+                    <div class="testi-name">سعادة محمد الرميثي</div>
+                    <div class="testi-role">رئيس مجموعة استثمارية سيادية</div>
+                </div>
+            </div>
+            <div class="testi-indicators" id="testiIndicators"></div>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+        <div class="section-header reveal">
+            <span class="sub-title">Architectural Art</span>
+            <h2 class="main-title">معرض الفنون البصرية</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal" data-src="house7.jpg"><img src="house7.jpg" alt="Interior"><div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div></div>
+            <div class="gallery-item reveal" data-src="house8.jpg"><img src="house8.jpg" alt="Interior"><div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div></div>
+            <div class="gallery-item reveal" data-src="house9.jpg"><img src="house9.jpg" alt="Interior"><div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div></div>
+            <div class="gallery-item reveal" data-src="house10.jpg"><img src="house10.jpg" alt="Interior"><div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div></div>
+            <div class="gallery-item reveal" data-src="house11.jpg"><img src="house11.jpg" alt="Interior"><div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div></div>
+            <div class="gallery-item reveal" data-src="house12.jpg"><img src="house12.jpg" alt="Interior"><div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div></div>
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-close" id="lightboxClose"><i class="fa-solid fa-xmark"></i></div>
+        <div class="lightbox-content">
+            <img src="" id="lightboxImg" alt="Enlarged Luxury View">
+        </div>
+    </div>
+
+    <section class="faq-section" id="faq">
+        <div class="faq-wrapper">
+            <div class="section-header reveal">
+                <span class="sub-title">Faq</span>
+                <h2 class="main-title">الأسئلة الشائعة للنخبة</h2>
+            </div>
+            <div class="faq-item glass-card reveal">
+                <div class="faq-trigger">هل جميع العقارات المعروضة لديكم مدرجة علناً؟ <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div></div>
+                <div class="faq-content"><div class="faq-content-inner">لا، للحفاظ على الخصوصية التامة لعملائنا البائعين والمشترين، فإن ما يقارب 40% من أفخم القصور والبنتهاوس تدار وتُعرض فقط من خلال جلسات استشارية خاصة ومغلقة لعملاء الـ VIP المسجلين لدينا.</div></div>
+            </div>
+            <div class="faq-item glass-card reveal">
+                <div class="faq-trigger">ما هي المدة المستغرقة لإتمام صفقة شراء عابرة للحدود؟ <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div></div>
+                <div class="faq-content"><div class="faq-content-inner">بفضل شبكة المستشارين القانونيين وفروعنا المنتشرة، تستغرق المعاملة العادية ما بين 10 إلى 21 يوماً عمل شاملة التحقق من الملكية وصياغة العقود الاستراتيجية والتوثيق الحكومي الكامل.</div></div>
+            </div>
+            <div class="faq-item glass-card reveal">
+                <div class="faq-trigger">هل تقدمون خدمات ما بعد البيع وإدارة الأملاك؟ <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div></div>
+                <div class="faq-content"><div class="faq-content-inner">بكل تأكيد، نوفر نظام إدارة شامل يتكفل بصيانة العقار، التصاميم الداخلية الدورية، تأجير الأصول السكنية الفاخرة للوفود الدبلوماسية، وإدارة حسابات العوائد بشكل مؤتمت بالكامل.</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="contact-grid">
+            <div class="contact-info-panel reveal">
+                <span class="sub-title" style="color: var(--primary);">Private Concierge</span>
+                <h2>تواصل مع مستشارك الخاص اليوم</h2>
+                <p>يسعدنا في "أبهة" تلبية متطلباتك العقارية الفاخرة حول العالم بكل سرية ودقة. بادر بالتواصل لحجز موعد استشاري مغلق.</p>
+                <div class="contact-details">
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="contact-detail-text"><h5>الخط الدولي الساخن</h5><p>01284212141</p></div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="contact-detail-text"><h5>المراسلات السيادية</h5><p>vip@abha-luxury.com</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form-panel glass-card neu-element reveal">
+                <form id="contactForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group" id="nameGroup">
+                            <label>الاسم الكامل</label>
+                            <input type="text" class="form-control" id="contactName" placeholder=" عمراحمد لمنفي ">
+                            <span class="form-error-msg">حقل الاسم مطلوب ولا يمكن أن يحتوي على أرقام.</span>
+                        </div>
+                        <div class="form-group" id="emailGroup">
+                            <label>البريد الإلكتروني الرسمي</label>
+                            <input type="email" class="form-control" id="contactEmail" placeholder="omar356@gmail.com">
+                            <span class="form-error-msg">يرجى إدخال عنوان بريد إلكتروني صحيح ومعتمد.</span>
+                        </div>
+                    </div>
+                    <div class="form-group" id="phoneGroup">
+                        <label>رقم الهاتف (مع رمز الدولة)</label>
+                        <input type="tel" class="form-control" id="contactPhone" placeholder="01284212141">
+                        <span class="form-error-msg">يرجى إدخال رقم هاتف صحيح يبدأ بمفتاح الدولة.</span>
+                    </div>
+                    <div class="form-group" id="messageGroup">
+                        <label>تفاصيل المتطلبات العقارية الحصرية</label>
+                        <textarea class="form-control" id="contactMessage" placeholder="اكتب لنا نبذة عن المساحة المطلوبة، المنطقة، والميزانية التقديرية المقترحة..."></textarea>
+                        <span class="form-error-msg">يرجى كتابة بعض التفاصيل لمساعدتنا في تحضير ملفك الاستشاري.</span>
+                    </div>
+                    <button type="submit" class="btn-luxury btn-primary-luxury" style="width: 100%; padding: 18px; border-radius: 12px;">إرسال طلب الاستشارة الخاصة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">ABHA<span>.</span></a>
+                <p>الشركة العالمية الرائدة في صياغة وتسويق الأصول السكنية السيادية والقصور فائقة الفخامة عبر القارات.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>العواصم الحيوية</h4>
+                <ul class="footer-links">
+                    <li><a href="#">نخلة جميرا</a></li>
+                    <li><a href="#">برج العرب</a></li>
+                    <li><a href="#">مانهاتن</a></li>
+                    <li><a href="#">بيل هاربور</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>روابط نخبوية</h4>
+                <ul class="footer-links">
+                    <li><a href="#featured">التحف الحصرية</a></li>
+                    <li><a href="#services">الخدمات السيادية</a></li>
+                    <li><a href="#why-us">تاريخنا العريق</a></li>
+                    <li><a href="#contact">طلب حجز موعد</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>النشرة الاستراتيجية</h4>
+                <div class="newsletter-box">
+                    <p>اشترك لتلقي تقارير الأسواق العقارية الحصرية والأصول غير المدرجة المتاحة حديثاً.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('تم تسجيل بريدكم بنجاح في القائمة الخاصة.');">
+                        <input type="email" placeholder="بريدك الإلكتروني الفاخر" required>
+                        <button type="submit" class="btn-submit"><i class="fa-solid fa-paper-plane-tilt">✔</i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 أبهة للعقارات الفاخرة Global Real Estate. جميع الحقوق السيادية محفوظة.</p>
+            <p>تم التصميم والتطوير بواسطة مبرمج عالمي خبير</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data Array Object for 20 Ultra Luxury Properties
+        const propertiesData = [
+            { id: 1, title: "عمر احمد لمنفي", city: "dubai", type: "villa", price: 35000000, priceStr: "$35,000,000", location: "برج العرب ", rooms: 7, baths: 9, size: "16,400 قدم²", img: "house1.jpg" },
+            { id: 2, title: "  احمد عمر لمنفي", city: "london", type: "penthouse", price: 35000000, priceStr: "$35,000,000", location: " برج العرب", rooms: 3, baths: 4, size: "5,900 قدم²", img: "house2.jpg" },
+            { id: 3, title: "  عمر احمد لمنفي", city: "miami", type: "mansion", price: 35000000, priceStr: "$35,000,000", location: " برج العرب ", rooms: 5, baths: 6, size: "9,200 قدم²", img: "house3.jpg" },
+            { id: 4, title: " شقه ", city: "riyadh", type: "mansion", price: 4000000, priceStr: "$4,000,000", location: "  الفاخرة", rooms: 7, baths: 8, size: "14,000 قدم²", img: "house4.jpg" },
+            { id: 5, title: "  ", city: "miami", type: "villa", price: 0000000, priceStr: "$0,000,000", location: "  بيتش", rooms: 3, baths: 4, size: "4,800 قدم²", img: "house5.jpg" },
+            { id: 6, title: "  ", city: "dubai", type: "penthouse", price: 0000000, priceStr: "$0,000,000", location: " مرسى مطروح", rooms: 3, baths: 4, size: "6,100 قدم²", img: "house6.jpg" },
+            { id: 7, title: "  ", city: "london", type: "villa", price: 00000000, priceStr: "$00,000,000", location: "  النهضه", rooms: 7, baths: 10, size: "22,000 قدم²", img: "house7.jpg" },
+            { id: 8, title: "  ", city: "riyadh", type: "mansion", price: 0000000, priceStr: "$0,000,000", location: " برج العرب الفاخر", rooms: 5, baths: 6, size: "11,500 قدم²", img: "house8.jpg" },
+            { id: 9, title: "  ", city: "dubai", type: "penthouse", price: 0000000, priceStr: "$0,000,000", location: " وسط المدينة DT", rooms: 3, baths: 3, size: "4,200 قدم²", img: "house9.jpg" },
+            { id: 10, title: "  ", city: "london", type: "villa", price: 00000000, priceStr: "$00,000,000", location: " الاسكندريه", rooms: 7, baths: 8, size: "17,300 قدم²", img: "house10.jpg" },
+            { id: 11, title: "  ", city: "miami", type: "penthouse", price: 00000000, priceStr: "$00,000,000", location: " ساوث بيتش الفاخر", rooms: 5, baths: 5, size: "8,000 قدم²", img: "house11.jpg" },
+            { id: 12, title: "  ", city: "riyadh", type: "mansion", price: 00000000, priceStr: "$00,000,000", location: " النرجس المعاصر", rooms: 5, baths: 6, size: "8,900 قدم²", img: "house12.jpg" },
+            { id: 13, title: "  ", city: "dubai", type: "villa", price: 00000000, priceStr: "$00,000,000", location: " تلال الإمارات", rooms: 7, baths: 11, size: "26,000 قدم²", img: "house13.jpg" },
+            { id: 14, title: "  ", city: "london", type: "penthouse", price: 00000000, priceStr: "$00,000,000", location: " تشيلسي الفاخرة", rooms: 3, baths: 3, size: "4,500 قدم²", img: "house14.jpg" },
+            { id: 15, title: "   ", city: "miami", type: "mansion", price: 00000000, priceStr: "$00,000,000", location: " كيب بيسكين", rooms: 5, baths: 7, size: "12,200 قدم²", img: "house15.jpg" },
+            { id: 16, title: "   ", city: "riyadh", type: "villa", price: 00000000, priceStr: "$00,000,000", location: " الخزامى الملوكي", rooms: 7, baths: 9, size: "19,800 قدم²", img: "house16.jpg" },
+            { id: 17, title: "  ", city: "dubai", type: "penthouse", price: 00000000, priceStr: "$00,000,000", location: " خليج الأعمال الفاخر", rooms: 5, baths: 6, size: "10,500 قدم²", img: "house17.jpg" },
+            { id: 18, title: "   ", city: "london", type: "mansion", price: 00000000, priceStr: "$00,000,000", location: " هايد بارك", rooms: 7, baths: 12, size: "28,400 قدم²", img: "house18.jpg" },
+            { id: 19, title: "  ", city: "dubai", type: "penthouse", price: 00000000, priceStr: "$00,000,000", location: " أتلانتس ذا رويال", rooms: 5, baths: 5, size: "11,200 قدم²", img: "house19.jpg" },
+            { id: 20, title: "  ", city: "riyadh", type: "villa", price: 00000000, priceStr: "$00,000,000", location: " القيروان", rooms: 5, baths: 5, size: "9,500 قدم²", img: "house20.jpg" }
+        ];
+
+        // Core App Elements Initialization
+        document.addEventListener("DOMContentLoaded", () => {
+            initLoader();
+            initCustomCursor();
+            initMouseGlow();
+            initTypingEffect();
+            renderProperties(propertiesData);
+            initFilterEngine();
+            initSliders();
+            initFAQ();
+            initLightbox();
+            initFormValidation();
+            initScrollEffects();
+            setupRippleEffects();
+        });
+
+        // 1. Loading Screen Animation Handling
+        function initLoader() {
+            const loader = document.getElementById("loader");
+            window.addEventListener("load", () => {
+                setTimeout(() => {
+                    loader.style.opacity = "0";
+                    loader.style.visibility = "hidden";
+                }, 1200);
+            });
+        }
+
+        // 2. Custom Cinematic Cursor Fx
+        function initCustomCursor() {
+            const cursor = document.getElementById("cursor");
+            const glow = document.getElementById("cursorGlow");
+            
+            document.addEventListener("mousemove", (e) => {
+                cursor.style.left = e.clientX + "px";
+                cursor.style.top = e.clientY + "px";
+                
+                glow.style.left = e.clientX + "px";
+                glow.style.top = e.clientY + "px";
+            });
+
+            document.querySelectorAll("a, button, select, input, .gallery-item, .faq-trigger").forEach(el => {
+                el.addEventListener("mouseenter", () => {
+                    cursor.style.width = "20px"; cursor.style.height = "20px"; cursor.style.backgroundColor = "transparent"; cursor.style.border = "2px solid var(--primary)";
+                    glow.style.transform = "translate(-50%, -50%) scale(1.6)"; glow.style.backgroundColor = "rgba(212,175,55,0.1)";
+                });
+                el.addEventListener("mouseleave", () => {
+                    cursor.style.width = "8px"; cursor.style.height = "8px"; cursor.style.backgroundColor = "var(--primary)"; cursor.style.border = "none";
+                    glow.style.transform = "translate(-50%, -50%) scale(1)"; glow.style.backgroundColor = "rgba(212, 175, 55, 0.02)";
+                });
+            });
+        }
+
+        // 3. Mouse Ambient Backlight Glow
+        function initMouseGlow() {
+            const mouseGlow = document.getElementById("mouseGlow");
+            document.addEventListener("mousemove", (e) => {
+                mouseGlow.style.setProperty('--mouse-x', e.clientX + 'px');
+                mouseGlow.style.setProperty('--mouse-y', e.clientY + 'px');
+            });
+        }
+
+        // 4. Hero Typist Effect Engine
+        function initTypingEffect() {
+            const phrases = ["قصور حصرية ومساحات استثنائية صُممت خصيصاً لنخبة النخبة وعشاق الفخامة العالمية.", "استكشف أروع الأصول المعمارية الفاخرة الموزعة في أكثر العواصم حيوية ورقيّاً."];
+            let currentPhraseIdx = 0, letterIdx = 0;
+            const container = document.getElementById("typingText");
+            let isDeleting = false;
+
+            function type() {
+                let currentStr = phrases[currentPhraseIdx];
+                if(isDeleting) {
+                    container.textContent = currentStr.substring(0, letterIdx--);
+                } else {
+                    container.textContent = currentStr.substring(0, letterIdx++);
+                }
+
+                let speed = isDeleting ? 25 : 55;
+                if(!isDeleting && letterIdx === currentStr.length + 1) {
+                    isDeleting = true; speed = 3000; // Display wait hold time
+                } else if(isDeleting && letterIdx === 0) {
+                    isDeleting = false;
+                    currentPhraseIdx = (currentPhraseIdx + 1) % phrases.length;
+                    speed = 500;
+                }
+                setTimeout(type, speed);
+            }
+            type();
+        }
+
+        // 5. Ultimate Property Grid Rendering Block
+        function renderProperties(data) {
+            const grid = document.getElementById("propertiesGrid");
+            grid.innerHTML = "";
+            
+            if (data.length === 0) {
+                grid.innerHTML = `<div class="no-results reveal active"><i class="fa-solid fa-circle-exclamation" style="font-size:2.5rem; color:var(--primary); margin-bottom:15px; display:block;"></i>عذراً، لم نجد أي تحفة عقارية تطابق معايير البحث الفاخرة الحالية.</div>`;
+                return;
+            }
+
+            data.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "property-card reveal active";
+                card.innerHTML = `
+                    <div class="card-img-box">
+                        <span class="card-tag">${item.type === 'villa' ? 'قصر ملكي' : item.type === 'penthouse' ? 'بنتهاوس زجاجي' : 'فيلا معاصرة'}</span>
+                        <div class="card-fav-btn" onclick="toggleFavorite(this, ${item.id})"><i class="fa-solid fa-heart"></i></div>
+                        <img src="${item.img}" alt="${item.title}" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <span class="card-price">${item.priceStr}</span>
+                        <h3 class="card-title">${item.title}</h3>
+                        <div class="card-location"><i class="fa-solid fa-location-dot" style="color:var(--primary)"></i> ${item.location}</div>
+                        <div class="card-amenities">
+                            <div class="amenity-item"><i class="fa-solid fa-bed"></i> غرف: <span>${item.rooms}</span></div>
+                            <div class="amenity-item"><i class="fa-solid fa-bath"></i> حمام: <span>${item.baths}</span></div>
+                            <div class="amenity-item"><i class="fa-solid fa-ruler-combined"></i> <span>${item.size}</span></div>
+                        </div>
+                        <a href="#contact" class="btn-luxury btn-outline-luxury" style="padding:10px 20px; font-size:0.85rem; border-radius:10px;">طلب تفاصيل الأصول</a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // 6. Real-time Multi-Criteria Filter Engine
+        function initFilterEngine() {
+            const searchBtn = document.getElementById("searchBtn");
+            searchBtn.addEventListener("click", () => {
+                const cityValue = document.getElementById("filterCity").value;
+                const typeValue = document.getElementById("filterType").value;
+                const priceValue = document.getElementById("filterPrice").value;
+                const roomsValue = document.getElementById("filterRooms").value;
+
+                let filtered = propertiesData.filter(item => {
+                    let cityMatch = (cityValue === "all" || item.city === cityValue);
+                    let typeMatch = (typeValue === "all" || item.type === typeValue);
+                    
+                    let roomsMatch = true;
+                    if(roomsValue !== "all") {
+                        if(roomsValue === "7") roomsMatch = (item.rooms >= 7);
+                        else roomsMatch = (item.rooms === parseInt(roomsValue));
+                    }
+
+                    let priceMatch = true;
+                    if(priceValue !== "all") {
+                        if(priceValue === "10") priceMatch = (item.price <= 10000000);
+                        else if(priceValue === "30") priceMatch = (item.price > 10000000 && item.price <= 30000000);
+                        else if(priceValue === "max") priceMatch = (item.price > 30000000);
+                    }
+
+                    return cityMatch && typeMatch && roomsMatch && priceMatch;
+                });
+
+                renderProperties(filtered);
+                document.getElementById("properties").scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        // 7. Favorite Engine Handler
+        function toggleFavorite(btn, id) {
+            btn.classList.toggle("active");
+            if(btn.classList.contains("active")) {
+                btn.style.color = "#ff4b5c";
+                // يمكن إضافة كود التخزين في الـ LocalStorage هنا للمستقبل
+            } else {
+                btn.style.color = "#fff";
+            }
+        }
+
+        // 8. Sliders Management (Featured & Testimonials Multi-Sliders)
+        function initSliders() {
+            // A. Featured Portfolios Slider Logic
+            const featSlider = document.getElementById("featuredSlider");
+            const nextBtn = document.getElementById("nextSlide");
+            const prevBtn = document.getElementById("prevSlide");
+            let featIdx = 0;
+            const featSlidesCount = document.querySelectorAll("#featuredSlider .slider-slide").length;
+
+            function updateFeatSlider() {
+                featSlider.style.transform = `translateX(${featIdx * 100}%)`;
+            }
+            nextBtn.addEventListener("click", () => {
+                featIdx = (featIdx + 1) % featSlidesCount; updateFeatSlider();
+            });
+            prevBtn.addEventListener("click", () => {
+                featIdx = (featIdx - 1 + featSlidesCount) % featSlidesCount; updateFeatSlider();
+            });
+
+            // Autoplay Featured Slider
+            let autoplayInterval = setInterval(() => {
+                featIdx = (featIdx + 1) % featSlidesCount; updateFeatSlider();
+            }, 7000);
+
+            // B. Testimonials Feedback Carousel Logic
+            const testiContainer = document.getElementById("testiContainer");
+            const testiSlides = document.querySelectorAll("#testiContainer .testi-slide");
+            const indicatorsBox = document.getElementById("testiIndicators");
+            let testiIdx = 0;
+
+            testiSlides.forEach((_, i) => {
+                const dot = document.createElement("div");
+                dot.className = `testi-dot ${i===0?'active':''}`;
+                dot.addEventListener("click", () => {
+                    testiIdx = i; updateTestiSlider();
+                });
+                indicatorsBox.appendChild(dot);
+            });
+
+            function updateTestiSlider() {
+                testiContainer.style.transform = `translateX(${testiIdx * 100}%)`;
+                document.querySelectorAll(".testi-dot").forEach((d, i) => {
+                    d.classList.toggle("active", i === testiIdx);
+                });
+            }
+
+            setInterval(() => {
+                testiIdx = (testiIdx + 1) % testiSlides.length; updateTestiSlider();
+            }, 6000);
+        }
+
+        // 9. FAQ Advanced Accordion Logic
+        function initFAQ() {
+            document.querySelectorAll(".faq-trigger").forEach(trigger => {
+                trigger.addEventListener("click", function() {
+                    const parent = this.parentElement;
+                    const content = this.nextElementSibling;
+                    
+                    if(parent.classList.contains("active")) {
+                        content.style.maxHeight = "0";
+                        parent.classList.remove("active");
+                    } else {
+                        document.querySelectorAll(".faq-item").forEach(item => {
+                            item.classList.remove("active");
+                            item.querySelector(".faq-content").style.maxHeight = "0";
+                        });
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        parent.classList.add("active");
+                    }
+                });
+            });
+        }
+
+        // 10. Architectural Gallery Lightbox Integration
+        function initLightbox() {
+            const lightbox = document.getElementById("lightbox");
+            const lightboxImg = document.getElementById("lightboxImg");
+            const closeBtn = document.getElementById("lightboxClose");
+
+            document.querySelectorAll(".gallery-item").forEach(item => {
+                item.addEventListener("click", () => {
+                    const src = item.getAttribute("data-src");
+                    lightboxImg.setAttribute("src", src);
+                    lightbox.classList.add("active");
+                });
+            });
+
+            closeBtn.addEventListener("click", () => lightbox.classList.remove("active"));
+            lightbox.addEventListener("click", (e) => {
+                if(e.target === lightbox) lightbox.classList.remove("active");
+            });
+        }
+
+        // 11. Concierge Private Form Validation Engine
+        function initFormValidation() {
+            const form = document.getElementById("contactForm");
+            
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                const name = document.getElementById("contactName");
+                const email = document.getElementById("contactEmail");
+                const phone = document.getElementById("contactPhone");
+                const msg = document.getElementById("contactMessage");
+
+                // Validate Name
+                if(name.value.trim().length < 3 || /\d/.test(name.value)) {
+                    document.getElementById("nameGroup").classList.add("error"); isValid = false;
+                } else { document.getElementById("nameGroup").classList.remove("error"); }
+
+                // Validate Email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if(!emailRegex.test(email.value.trim())) {
+                    document.getElementById("emailGroup").classList.add("error"); isValid = false;
+                } else { document.getElementById("emailGroup").classList.remove("error"); }
+
+                // Validate Phone
+                if(phone.value.trim().length < 8) {
+                    document.getElementById("phoneGroup").classList.add("error"); isValid = false;
+                } else { document.getElementById("phoneGroup").classList.remove("error"); }
+
+                // Validate Message
+                if(msg.value.trim().length < 10) {
+                    document.getElementById("messageGroup").classList.add("error"); isValid = false;
+                } else { document.getElementById("messageGroup").classList.remove("error"); }
+
+                if(isValid) {
+                    alert("شكرًا لتواصلكم مع إدارة أبهة العقارية. تم تسجيل بياناتكم الاستشارية بنجاح، وسيتواصل معكم مستشارنا الخاص عبر الهاتف خلال 15 دقيقة بخصوصية تامة.");
+                    form.reset();
+                }
+            });
+        }
+
+        // 12. Cinematic Scroll Effects (Navbar Transitions, Counters, Progress, Reveal)
+        function initScrollEffects() {
+            const header = document.getElementById("header");
+            const backToTop = document.getElementById("backToTop");
+            const scrollProgress = document.getElementById("scrollProgress");
+            const heroBg = document.getElementById("heroBg");
+            let countersStarted = false;
+
+            window.addEventListener("scroll", () => {
+                let sTop = window.scrollY;
+                let docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                
+                // Progress Bar
+                let progressPercent = (sTop / docHeight) * 100;
+                scrollProgress.style.width = progressPercent + "%";
+
+                // Navbar Transform
+                if(sTop > 50) header.classList.add("scrolled");
+                else header.classList.remove("scrolled");
+
+                // Back To Top Display
+                if(sTop > 500) backToTop.classList.add("active");
+                else backToTop.classList.remove("active");
+
+                // Parallax Hero Bg Fx
+                heroBg.style.transform = `scale(1.1) translateY(${sTop * 0.4}px)`;
+
+                // Scroll Elements Reveal Trigger
+                document.querySelectorAll(".reveal").forEach(el => {
+                    let elementTop = el.getBoundingClientRect().top;
+                    if(elementTop < window.innerHeight - 100) el.classList.add("active");
+                });
+
+                // Stats Dashboard Counters Initialization
+                const statsSection = document.querySelector(".stats");
+                if(statsSection && !countersStarted) {
+                    let secTop = statsSection.getBoundingClientRect().top;
+                    if(secTop < window.innerHeight - 50) {
+                        countersStarted = true;
+                        document.querySelectorAll(".stat-number").forEach(num => {
+                            let target = parseInt(num.getAttribute("data-target"));
+                            let count = 0;
+                            let speed = target / 80;
+                            let timer = setInterval(() => {
+                                count += speed;
+                                if(count >= target) {
+                                    num.textContent = target.toLocaleString() + "+";
+                                    clearInterval(timer);
+                                } else {
+                                    num.textContent = Math.floor(count).toLocaleString() + "+";
+                                }
+                            }, 20);
+                        });
+                    }
+                }
+            });
+
+            // Back To Top Native Execution
+            backToTop.addEventListener("click", () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Mobile Navigation Menu Toggle Engine
+            const mobileToggle = document.getElementById("mobileToggle");
+            const navMenu = document.getElementById("navMenu");
+            mobileToggle.addEventListener("click", () => {
+                mobileToggle.classList.toggle("open");
+                navMenu.classList.toggle("open");
+            });
+
+            document.querySelectorAll(".nav-link").forEach(link => {
+                link.addEventListener("click", () => {
+                    mobileToggle.classList.remove("open");
+                    navMenu.classList.remove("open");
+                });
+            });
+        }
+
+        // 13. Ripple Touch Effect Generator
+        function setupRippleEffects() {
+            document.querySelectorAll(".btn-luxury, .property-card, .gallery-item").forEach(btn => {
+                btn.addEventListener("click", function(e) {
+                    let rect = e.target.getBoundingClientRect();
+                    let x = e.clientX - rect.left;
+                    let y = e.clientY - rect.top;
+
+                    let ripple = document.createElement("span");
+                    ripple.className = "ripple";
+                    ripple.style.left = x + "px";
+                    ripple.style.top = y + "px";
+                    
+                    this.appendChild(ripple);
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
